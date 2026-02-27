@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arte e Capelli Milano | Agostino - Hair Style San Siro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap');
+        
+        body { font-family: 'Montserrat', sans-serif; background-color: #050505; color: #fff; scroll-behavior: smooth; }
+        h1, h2, h3, h4 { font-family: 'Bodoni Moda', serif; }
+
+        .reveal-container {
+            position: relative;
+            width: 100%;
+            height: 550px;
+            overflow: hidden;
+            border-radius: 30px;
+            background: #111;
+        }
+
+        .reveal-old, .reveal-new {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .reveal-new {
+            width: 50%;
+            border-right: 2px solid rgba(255,215,0,0.8);
+            z-index: 2;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border-radius: 50%;
+            z-index: 3;
+            cursor: ew-resize;
+            transform: translate(-50%, -50%);
+            top: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            color: #000;
+        }
+
+        .card-glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .card-glass:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #c5a059 0%, #ecd08c 100%);
+            color: #000;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-gold:hover { transform: scale(1.05); }
+
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #c5a059 0%, #ecd08c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Sezione Evoluzione Colore */
+        .color-evolution-bg {
+            background: linear-gradient(to right, #000, #1a1a1a);
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 p-6 flex justify-between items-center bg-black/60 backdrop-blur-xl border-b border-white/5">
+        <div class="text-xl font-bold tracking-[0.3em] uppercase">Arte e Capelli <span class="text-[10px] block font-light tracking-[0.5em] text-amber-500">Milano</span></div>
+        <div class="hidden md:flex space-x-10 text-[10px] uppercase tracking-[0.2em] font-semibold">
+            <a href="#storia" class="hover:text-amber-400 transition">Heritage</a>
+            <a href="#evoluzione" class="hover:text-amber-400 transition">Colore</a>
+            <a href="#servizi" class="hover:text-amber-400 transition">Listino</a>
+            <a href="#prenota" class="hover:text-amber-400 transition">Booking</a>
+        </div>
+        <a href="https://www.instagram.com/arteecapellimilano" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-amber-400 hover:text-black transition">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-40 pb-24 px-6 max-w-7xl mx-auto overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="z-10">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="h-[1px] w-12 bg-amber-500"></span>
+                    <span class="text-amber-500 uppercase tracking-widest text-[10px] font-bold">San Siro, Via Capecelatro</span>
+                </div>
+                <h1 class="text-7xl md:text-9xl mb-8 italic leading-tight">Agostino <span class="text-3xl block not-italic font-light tracking-tighter text-gray-500">Master of Hair Style</span></h1>
+                <p class="text-gray-400 text-lg mb-10 leading-relaxed max-w-lg">
+                    Due generazioni, un'unica visione. Dal cuore storico di Milano alle luci dei set internazionali. Qui la bellezza è un'eredità che si evolve ogni giorno.
+                </p>
+                <a href="#prenota" class="btn-gold px-10 py-5 rounded-full font-bold uppercase text-[10px] tracking-widest inline-block">Riserva la tua esperienza</a>
+            </div>
+            
+            <!-- Comparison Slider -->
+            <div class="relative group">
+                <div class="reveal-container shadow-[0_0_50px_rgba(197,160,89,0.15)]" id="revealBox">
+                    <!-- Foto Vecchia -->
+                    <div class="reveal-old" style="background-image: url('https://images.unsplash.com/photo-1512690199101-837494191499?q=80&w=1000'); filter: grayscale(1) sepia(0.5);">
+                        <div class="absolute top-10 right-10 border border-white/20 px-4 py-2 text-[10px] uppercase tracking-widest bg-black/40">Archivio Storico</div>
+                    </div>
+                    <!-- Foto Nuova -->
+                    <div class="reveal-new" id="revealOverlay" style="background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=1000');">
+                        <div class="absolute top-10 left-10 border border-amber-500/50 px-4 py-2 text-[10px] uppercase tracking-widest bg-amber-500 text-black font-bold">Milano On Set</div>
+                    </div>
+                    <div class="slider-handle" id="sliderHandle">
+                        <i class="fas fa-arrows-alt-h text-sm"></i>
+                    </div>
+                </div>
+                <p class="text-center text-[9px] text-gray-600 mt-6 uppercase tracking-[0.3em]">Trascina per scoprire l'evoluzione</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Heritage Stats -->
+    <section id="storia" class="py-20 bg-black/40">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div class="card-glass p-10 rounded-[40px]">
+                <div class="text-5xl mb-4 text-gradient-gold font-bold italic">2</div>
+                <p class="text-[10px] uppercase tracking-widest font-bold mb-4">Generazioni</p>
+                <p class="text-gray-500 text-sm leading-relaxed italic">Segreti tramandati, tecniche affinate nel tempo.</p>
+            </div>
+            <div class="card-glass p-10 rounded-[40px]">
+                <div class="text-5xl mb-4 text-gradient-gold font-bold italic">40+</div>
+                <p class="text-[10px] uppercase tracking-widest font-bold mb-4">Anni a San Siro</p>
+                <p class="text-gray-500 text-sm leading-relaxed italic">Un punto di riferimento per l'hair style milanese.</p>
+            </div>
+            <div class="card-glass p-10 rounded-[40px]">
+                <div class="text-5xl mb-4 text-gradient-gold font-bold italic">∞</div>
+                <p class="text-[10px] uppercase tracking-widest font-bold mb-4">Ricerca Tech</p>
+                <p class="text-gray-500 text-sm leading-relaxed italic">Sempre aggiornati sulle tecnologie del capello.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- L'EVOLUZIONE DEL COLORE (La sezione richiesta) -->
+    <section id="evoluzione" class="py-32 color-evolution-bg overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-20 items-center">
+                <div class="flex-1 order-2 md:order-1">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-gray-900 shadow-2xl relative group">
+                            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f802b1b1?q=80&w=1000" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                                <span class="text-[10px] uppercase tracking-widest">Pigmenti Puri</span>
+                            </div>
+                        </div>
+                        <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-gray-900 shadow-2xl relative mt-12 group">
+                            <img src="https://images.unsplash.com/photo-1527799822344-42ad8c5827d7?q=80&w=1000" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                                <span class="text-[10px] uppercase tracking-widest">Molecole Tech</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 order-1 md:order-2">
+                    <h2 class="text-5xl md:text-7xl mb-10 italic leading-tight">L'Evoluzione <br><span class="text-gradient-gold">del Colore.</span></h2>
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-full border border-amber-500/30 flex items-center justify-center flex-shrink-0">
+                                <span class="text-xs text-amber-500 italic">01</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl mb-2 italic">Dall'Artigianato...</h4>
+                                <p class="text-gray-500 text-sm leading-relaxed">Nelle vecchie foto di papà, il colore era una formula alchemica di polveri e pigmenti miscelati a mano.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-full border border-amber-500/30 flex items-center justify-center flex-shrink-0">
+                                <span class="text-xs text-amber-500 italic">02</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xl mb-2 italic">...Al Set Tecnologico</h4>
+                                <p class="text-gray-500 text-sm leading-relaxed">Oggi, Agostino utilizza tecnologie molecolari che proteggono la fibra del capello, garantendo riflessi vibranti pronti per l'obiettivo fotografico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listino Servizi -->
+    <section id="servizi" class="py-32 px-6 max-w-4xl mx-auto">
+        <h2 class="text-5xl text-center mb-20 italic">Signature Services</h2>
+        <div class="space-y-12">
+            <div class="group flex justify-between items-end border-b border-white/10 pb-6 hover:border-amber-500/50 transition">
+                <div>
+                    <h4 class="text-2xl italic group-hover:text-amber-500 transition">Taglio Sartoriale Agostino</h4>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-2">Tecnica storica aggiornata ai trend</p>
+                </div>
+                <span class="text-amber-500 text-xs italic tracking-widest">[ Richiedi info ]</span>
+            </div>
+            <div class="group flex justify-between items-end border-b border-white/10 pb-6 hover:border-amber-500/50 transition">
+                <div>
+                    <h4 class="text-2xl italic group-hover:text-amber-500 transition">Color Experience On Set</h4>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-2">Pigmentazione molecolare e riflessi tech</p>
+                </div>
+                <span class="text-amber-500 text-xs italic tracking-widest">[ Richiedi info ]</span>
+            </div>
+            <div class="group flex justify-between items-end border-b border-white/10 pb-6 hover:border-amber-500/50 transition">
+                <div>
+                    <h4 class="text-2xl italic group-hover:text-amber-500 transition">Piega Red Carpet</h4>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-2">Styling professionale a lunga tenuta</p>
+                </div>
+                <span class="text-amber-500 text-xs italic tracking-widest">[ Richiedi info ]</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking & Info -->
+    <section id="prenota" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto bg-white text-black rounded-[60px] p-12 md:p-24 flex flex-col lg:flex-row gap-20 items-center shadow-[0_50px_100px_rgba(0,0,0,0.5)]">
+            <div class="flex-1">
+                <span class="text-[10px] uppercase tracking-[0.3em] font-bold text-gray-400 mb-6 block">Contatti</span>
+                <h2 class="text-6xl md:text-8xl mb-8 italic leading-none">Vieni in <br>Studio.</h2>
+                <div class="space-y-10 mt-12">
+                    <div class="flex items-start gap-6">
+                        <i class="fas fa-map-marker-alt mt-1 text-amber-600 text-xl"></i>
+                        <div>
+                            <p class="font-bold text-lg">Via Capecelatro, Milano</p>
+                            <p class="text-sm text-gray-500 uppercase tracking-widest">Zona San Siro</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <i class="fas fa-phone-alt mt-1 text-amber-600 text-xl"></i>
+                        <div>
+                            <p class="font-bold text-lg">[Inserire Telefono]</p>
+                            <p class="text-sm text-gray-500 uppercase tracking-widest">WhatsApp & Chiamate</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <i class="fas fa-clock mt-1 text-amber-600 text-xl"></i>
+                        <div>
+                            <p class="font-bold text-lg">[Inserire Orari]</p>
+                            <p class="text-sm text-gray-500 uppercase tracking-widest">Sempre Aggiornati</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 w-full">
+                <div class="bg-black text-white p-10 rounded-[40px]">
+                    <h4 class="text-2xl mb-8 italic">Richiedi disponibilità</h4>
+                    <form class="space-y-6">
+                        <input type="text" placeholder="Nome & Cognome" class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-amber-500 outline-none transition">
+                        <input type="tel" placeholder="Cellulare" class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-amber-500 outline-none transition">
+                        <select class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-amber-500 outline-none transition appearance-none">
+                            <option>Taglio Sartoriale</option>
+                            <option>Colore Tech</option>
+                            <option>Trattamento Rigenerante</option>
+                            <option>Styling On Set</option>
+                        </select>
+                        <button class="w-full py-6 bg-amber-500 text-black font-bold rounded-2xl uppercase tracking-[0.2em] hover:bg-white transition text-xs shadow-xl shadow-amber-500/20">Invia Messaggio</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 text-center">
+        <p class="text-[9px] text-gray-600 uppercase tracking-[0.4em]">Arte e Capelli Milano - Agostino Style - © 2025</p>
+    </footer>
+
+    <script>
+        // Interactive Slider Logic
+        const box = document.getElementById('revealBox');
+        const overlay = document.getElementById('revealOverlay');
+        const handle = document.getElementById('sliderHandle');
+
+        const updateReveal = (xPos) => {
+            const rect = box.getBoundingClientRect();
+            let x = xPos - rect.left;
+            if (x < 0) x = 0;
+            if (x > rect.width) x = rect.width;
+            
+            const pct = (x / rect.width) * 100;
+            overlay.style.width = pct + '%';
+            handle.style.left = pct + '%';
+        }
+
+        box.addEventListener('mousemove', (e) => updateReveal(e.clientX));
+        box.addEventListener('touchmove', (e) => {
+            updateReveal(e.touches[0].clientX);
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
